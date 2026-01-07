@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liên hệ | VNPN</title>
+    <style>
+      :root { --fg:#1f2937; --muted:#6b7280; --bg:#ffffff; --link:#2563eb; }
+      html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,sans-serif;}
+      .container{max-width:880px;margin:32px auto;padding:0 16px 64px;}
+      header{margin-bottom:24px}
+      h1{font-size:clamp(22px,3.6vw,30px);margin:0 0 8px}
+      p,li{line-height:1.7}
+      nav a{color:var(--link);text-decoration:none}
+      nav{margin-top:8px}
+      .card{border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:16px 0;background:#fff}
+      label{display:block;margin:12px 0 6px}
+      input,textarea{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px;font:inherit}
+      textarea{min-height:120px}
+      .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .btn{margin-top:14px;padding:10px 14px;border-radius:10px;background:#111827;color:#fff;border:none;cursor:not-allowed;opacity:.6}
+      .muted{color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Liên hệ</h1>
+        <nav>
+          <a href="/terms">Xem điều khoản</a>
+        </nav>
+      </header>
+
+      <div class="card">
+        <p>
+          Cần hỗ trợ hoặc hợp tác? Hãy gửi thông tin cho chúng tôi theo địa chỉ dưới đây hoặc biểu mẫu liên hệ. Biểu mẫu hiện chỉ mang tính minh họa (không gửi dữ liệu).
+        </p>
+        <ul>
+          <li>Email: support@vnpn.example</li>
+          <li>Hotline: 0123 456 789</li>
+          <li>Giờ làm việc: 09:00–18:00 (T2–T6)</li>
+        </ul>
+      </div>
+
+      <form class="card" onsubmit="return false">
+        <div class="row">
+          <div>
+            <label for="name">Họ tên</label>
+            <input id="name" name="name" placeholder="Tên của bạn" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="email@domain.com" />
+          </div>
+        </div>
+        <label for="message">Nội dung</label>
+        <textarea id="message" name="message" placeholder="Mô tả vấn đề hoặc nhu cầu của bạn..."></textarea>
+        <button class="btn" title="Demo only" type="submit">Gửi (demo)</button>
+        <p class="muted">Biểu mẫu demo — không gửi dữ liệu.</p>
+      </form>
+
+      <p class="muted">Bạn có thể tích hợp gửi form vào API `/api/email` hoặc kênh hỗ trợ nội bộ sau.</p>
+    </div>
+  </body>
+  </html>
+

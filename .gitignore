@@ -1,0 +1,125 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+
+# =============================
+# 💡 Lombok & Build Cache
+# =============================
+lombok.config
+
+# Nếu dùng annotation processing hoặc plugin Lombok IDE
+# thì ignore các file cấu hình sinh ra:
+.idea/libraries/
+out/
+bin/
+
+# =============================
+# 💡 Maven / Gradle Builds
+# =============================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Gradle
+.gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# =============================
+# 💡 IDE Configurations
+# =============================
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Spring Tool Suite (STS)
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# Visual Studio Code
+.vscode/
+
+# =============================
+# 💡 Environment / Secrets
+# =============================
+.env
+*.env
+application-*.yml
+application-*.properties
+# (Nếu bạn có file cấu hình môi trường mẫu, giữ lại .env.example)
+
+# =============================
+# 💡 Logs / Temp files
+# =============================
+logs/
+*.log
+*.tmp
+*.bak
+*.swp
+
+# =============================
+# 💡 OS Generated Files
+# =============================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# =============================
+# 💡 Other artifacts
+# =============================
+*.jar
+*.war
+*.ear
+*.zip
+*.tar
+*.gz
+*.class

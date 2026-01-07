@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông báo từ FotoNhanh</title>
+    <style>
+        /* Reset CSS cơ bản */
+        body { margin: 0; padding: 0; background-color: #f4f6f8; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        table { border-collapse: collapse; width: 100%; }
+
+        /* Responsive: Trên mobile sẽ full màn hình */
+        @media only screen and (max-width: 600px) {
+            .main-container { width: 100% !important; border-radius: 0 !important; }
+            .content-padding { padding: 20px !important; }
+        }
+    </style>
+</head>
+<body style="background-color: #f4f6f8; margin: 0; padding: 20px;">
+
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+        <td align="center">
+            <table class="main-container" border="0" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+
+                <tr>
+                    <td align="center" style="background-color: #4f46e5; padding: 30px 0;">
+                        <h1 style="color: #ffffff; margin: 0; font-size: 24px; letter-spacing: 1px;">FotoNhanh 📸</h1>
+                        <p style="color: #e0e7ff; margin: 5px 0 0 0; font-size: 14px;">Nền tảng đặt lịch chụp ảnh online</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="content-padding" style="padding: 40px 40px 20px 40px; color: #333333; line-height: 1.6; font-size: 16px;">
+
+                        %CONTENT%
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td align="center" style="padding: 20px 40px 40px 40px;">
+                        <table border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td align="center" style="border-radius: 8px;" bgcolor="#4f46e5">
+                                    <a href="%CONFIRM_URL%" target="_blank" style="font-size: 16px; font-weight: bold; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 8px; border: 1px solid #4f46e5; display: inline-block; font-family: sans-serif;">
+                                        %BUTTON_TEXT% &rarr;
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                        <p style="margin-top: 20px; font-size: 13px; color: #888;">
+                            Nếu nút bấm không hoạt động, hãy copy đường dẫn sau vào trình duyệt:<br>
+                            <a href="%CONFIRM_URL%" style="color: #4f46e5; word-break: break-all;">%CONFIRM_URL%</a>
+                        </p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td align="center" style="background-color: #f9fafb; padding: 20px; border-top: 1px solid #eeeeee; color: #888888; font-size: 12px;">
+                        <p style="margin: 0 0 10px 0;">&copy; 2024 FotoNhanh Corp. All rights reserved.</p>
+                        <p style="margin: 0;">
+                            <a href="#" style="color: #888888; text-decoration: underline;">Trung tâm hỗ trợ</a> |
+                            <a href="#" style="color: #888888; text-decoration: underline;">Chính sách bảo mật</a>
+                        </p>
+                        <p style="margin: 10px 0 0 0;">Email này được gửi tự động, vui lòng không trả lời.</p>
+                    </td>
+                </tr>
+
+            </table>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+package com.fotonhanh.service.serviceImpl;
+
+import com.fotonhanh.constant.ApplicationStatus;
+import com.fotonhanh.constant.VerificationLevel;
+import com.fotonhanh.entity.BusinessProfileEntity;
+import com.fotonhanh.entity.RoleEntity;
+import com.fotonhanh.entity.UserEntity;
+import com.fotonhanh.entity.VerificationApplicationEntity;
+import com.fotonhanh.model.ApplicationSummaryDTO;
+import com.fotonhanh.model.AdminApplicationSearchDto;
+import com.fotonhanh.model.common.BusinessException;
+import com.fotonhanh.repository.BusinessProfileRepository;
+import com.fotonhanh.repository.RoleRepository;
+import com.fotonhanh.repository.UserRepository;
+import com.fotonhanh.repository.VerificationApplicationRepository;
+import com.fotonhanh.service.AdminService;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Sort;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+public class AdminServiceImpl implements AdminService {
+    private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
+    private final VerificationApplicationRepository verificationApplicationRepository;
+    private final BusinessProfileRepository businessProfileRepository;
+
+    @Override
+    @Transactional
+    public void approveApplication(Long applicationId, String Reviewer not found"Không tìm thấy đơn"));
+        UserEntity Reviewer not found"Reviewer not found"));
+        UserEntity user = app.getUser();
+        RoleEntity photographerRole = roleRepository.findByName("ROLE_PHOTOGRAPHER")
+                .orElseThrow(() -> new BusinessException("Role PHOTOGRAPHER không tồn tại"));
+        user.getRoles().add(photographerRole);
+        userRepository.save(user);
+
+        BusinessProfileEntity profile = BusinessProfileEntity.builder()
+                .userId(user.getId())
+                .user(user)
+                .name(app.getFullName())
+                .linkSocial(app.getPortfolioUrl())
+                .province(app.getProvince())
+                .district(app.getDistrict())
+                .ward(app.getWard())
+                .address(app.getAddress())
+                .verificationLevel(VerificationLevel.BASIC)
+                .isVerified(true)
+                .status(true)
+                .build();
+        businessProfileRepository.save(profile);
+
+        app.setStatus(ApplicationStatus.APPROVED);
+        app.setReviewedBy(Reviewer not found"Reviewer not found"));
+        VerificationApplicationEntity app = verificationApplicationRepository.findById(applicationId)
+                .orElseThrow(() -> new BusinessException("Không tìm thấy đơn"));
+
+        app.setStatus(ApplicationStatus.REJECTED);
+        app.setRejectionReason(reason);
+        app.setReviewedBy(Reviewer not found"Trạng thái không hợp lệ: " + s);
+                }
+            }
+        }
+        java.time.LocalDateTime start = null;
+        java.time.LocalDateTime end = null;
+        if (filter != null) {
+            if (filter.getFromDate() != null) {
+                java.time.LocalDate d = new java.sql.Date(filter.getFromDate().getTime()).toLocalDate();
+                start = d.atStartOfDay();
+            }
+            if (filter.getToDate() != null) {
+                java.time.LocalDate d2 = new java.sql.Date(filter.getToDate().getTime()).toLocalDate();
+                end = d2.atTime(java.time.LocalTime.MAX);
+            }
+        }
+
+        Sort sort = Sort.by(Boolean.TRUE.equals(filter != null ? filter.getSortIdAsc() : null) ? Sort.Direction.ASC : Sort.Direction.DESC, "id");
+
+        List<VerificationApplicationEntity> apps;
+        if (status != null && start != null && end != null) {
+            apps = verificationApplicationRepository.findAllByStatusAndCreatedAtBetween(status, start, end, sort);
+        } else if (status != null && start == null && end == null) {
+            apps = verificationApplicationRepository.findByStatus(status, sort);
+        } else if (status == null && start != null && end != null) {
+            apps = verificationApplicationRepository.findAllByCreatedAtBetween(start, end, sort);
+        } else {
+            apps = verificationApplicationRepository.findAll(sort);
+        }
+
+        return apps.stream()
+                .map(app -> {
+                    ApplicationSummaryDTO dto = new ApplicationSummaryDTO();
+                    dto.setId(app.getId());
+                    dto.setFullName(app.getFullName());
+                    dto.setUserEmail(app.getUser().getEmail());
+                    dto.setPhoneNumber(app.getPhoneNumber());
+                    dto.setPortfolioUrl(app.getPortfolioUrl());
+                    dto.setBio(app.getBio());
+                    dto.setProvince(app.getProvince());
+                    dto.setDistrict(app.getDistrict());
+                    dto.setWard(app.getWard());
+                    dto.setAddress(app.getAddress());
+                    dto.setCreatedAt(app.getCreatedAt());
+                    return dto;
+                })
+                .collect(Collectors.toList());
+    }
+}
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,119 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_ID}
+            client-secret: ${SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_SECRET}
+            scope: openid, email, profile
+            #redirect-uri: "http://localhost:8080/api/auth/login/oauth2/code/google"
+            redirect-uri: https://fotonhanh.com/api/auth/callback
+            authorization-grant-type: authorization_code
+            client-name: Google
+        provider:
+            google:
+              authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+              token-uri: https://oauth2.googleapis.com/token
+              user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+              user-name-attribute: sub
+
+  mail:
+    host: ${SPRING_MAIL_HOST}
+    port: ${SPRING_MAIL_PORT}
+    username: ${SPRING_MAIL_USERNAME}
+    password: ${SPRING_MAIL_PASSWORD}  # hoặc App Password nếu bật 2FA
+    urlResetPassword: https://fotonhanh.com/reset-password?token=
+    urlConfirmPayOutWithDrawMoney: https://fotonhanh.com/confirm-withdraw?token=
+    activeAccountURL: https://fotonhanh.com/active-account?token=
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            trust: "*"
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  chatbot:
+    key : AIzaSyALI1IpfGzqLX5p1pzuPVpcngtuWi4cwsU
+    url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=
+jwt:
+  secret: ${JWT_SECRET}
+  access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION}
+#  access-token-expiration: 12000
+  refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION}
+  token-refund-money: ${JWT_TOKEN_REFUND_MONEY}
+
+cache:
+  default-ttl-in-seconds: 5
+  redis:
+    key:
+      prefix:
+        access: "auth:access:"
+        refresh: "auth:refresh:"
+        logout: "auth:logout:"
+        reset: "auth:reset:"
+        active: "auth:active"
+        payment: "payment:out"
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: DEBUG
+    com.vnpn.photography_network: DEBUG
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+cloudinary:
+  cloud_name: ${CLOUDINARY_CLOUD_NAME}
+  api_key: ${CLOUDINARY_API_KEY}
+  api_secret: ${CLOUDINARY_API_SECRET}
+
+
+payos:
+  receive:
+    clientId: ${PAYOS_RECEIVE_CLIENTID}
+    apiKey: ${PAYOS_RECEIVE_APIKEY}
+    checkSumKey: ${PAYOS_RECEIVE_CHECKSUMKEY}
+    baseUrl : https://nghex.short-job.com
+  spend:
+    clientId: ${PAYOS_SPEND_CLIENTID}
+    apiKey: ${PAYOS_SPEND_APIKEY}
+    checkSumKey: ${PAYOS_SPEND_CHECKSUMKEY}
+    baseUrl : https://nghex.short-job.com
+booking:
+  returnUrl : https://fotonhanh.com/success?bookingId=
+  returnUrlMultiple : https://fotonhanh.com/successs?bookingIds=
+  returnRemaingUrl : https://fotonhanh.com/payment-success-remaining?bookingId=
+  cancelUrl: https://fotonhanh.com/cancel?bookingId=
+  cancelUrlMultiple: https://fotonhanh.com/cancels?bookingIds=
+  page: https://fotonhanh.com/booking/view
+payment:
+  returnUrl: https://fotonhanh.com/balance
+  balance: https://fotonhanh.com/balance?transactionId=%d#balance
+vietQR:
+  get-all-bank-url: https://api.vietqr.io/v2/banks
+
+twilio:
+  account-sid: ${TWILIO_ACCOUNT_SID}
+  auth-token: ${TWILIO_AUTH_TOKEN}
+  verify-service-sid: ${TWILIO_VERIFY_SERVICE_SID}
+  phone-number: ${TWILIO_PHONE_NUMBER}
+encryption:
+  secret_key: ${ENCRYPT_SECRET_KEY}
+  algorithm: ${ENCRYPT_ALGORITHM}

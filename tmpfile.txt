@@ -1,0 +1,17 @@
+package com.fotonhanh.entity;\n\nimport com.fotonhanh.constant.ApplicationStatus;\nimport com.fotonhanh.constant.RoleType;\nimport jakarta.persistence.*;\nimport lombok.AllArgsConstructor;\nimport lombok.Builder;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\nimport org.springframework.data.annotation.CreatedDate;\nimport org.springframework.data.annotation.LastModifiedDate;\nimport org.springframework.data.jpa.domain.support.AuditingEntityListener;\n\nimport java.time.LocalDateTime; // S? d?ng LocalDateTime thay vì Date cho Java 8+\n\n@Entity\n@Table(name = "verification_applications")\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\n@Builder\n@EntityListeners(AuditingEntityListener.class) // B?t tính nang Auditing\npublic class VerificationApplicationEntity {\n\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    // --- Liên k?t chính ---\n    @ManyToOne(fetch = FetchType.LAZY)\n    @JoinColumn(name = "user_id", nullable = false) // FK d?n b?ng users\n    private UserEntity user;\n\n    @Enumerated(EnumType.STRING)\n    @Column(name = "application_type", nullable = false)\n    private RoleType applicationType;\n\n    // --- Thông tin trong form ---\n    @Column(name = "full_name")\n    private String fullName;\n\n    @Column(name = "phone_number", length = 20)\n    private String phoneNumber;\n\n    @Column(name = "portfolio_url", length = 500)\n    private String portfolioUrl;\n\n    @Column(columnDefinition = "TEXT")
+    private String bio; // L?i gi?i thi?u
+
+    // --- Ð?a ch? liên h? ---
+    @Column(name = "province", length = 100)
+    private String province;   // T?nh/Thành
+
+    @Column(name = "district", length = 100)
+    private String district;   // Qu?n/Huy?n
+
+    @Column(name = "ward", length = 100)
+    private String ward;       // Phu?ng/Xã
+
+    @Column(name = "address", length = 255)
+    private String address;    // Ð?a ch? chi ti?t
+\n    // --- Tr?ng thái xét duy?t ---\n    @Enumerated(EnumType.STRING)\n    @Column(nullable = false)\n    private ApplicationStatus status = ApplicationStatus.PENDING; // M?c d?nh là PENDING\n\n    @Column(name = "rejection_reason", columnDefinition = "TEXT")\n    private String rejectionReason; // Lý do t? ch?i\n\n    @Column(name = "reviewed_by")\n    private Long reviewedBy; // ID c?a admin dã duy?t\n\n    @Column(name = "reviewed_at")\n    private LocalDateTime reviewedAt;\n\n    // --- Auditing Timestamps ---\n    @CreatedDate\n    @Column(name = "created_at", updatable = false)\n    private LocalDateTime createdAt;\n\n    @LastModifiedDate\n    @Column(name = "updated_at")\n    private LocalDateTime updatedAt;\n\n    // B?n c?n d?m b?o dã b?t @EnableJpaAuditing trong class @SpringBootApplication\n}
+
